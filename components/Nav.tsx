@@ -22,6 +22,9 @@ export function Nav() {
           <span className="hidden min-[400px]:inline">
             Ultimate<span className="text-muted">Cuber</span>
           </span>
+          <span className="text-[10px] font-medium uppercase tracking-wide text-muted border border-border rounded px-1.5 py-0.5 leading-none">
+            beta v1.0.0
+          </span>
         </Link>
         <div className="flex items-center gap-0.5 sm:gap-1 text-sm">
           <NavLink href="/timer">{t.nav.timer}</NavLink>
