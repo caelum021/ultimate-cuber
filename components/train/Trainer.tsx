@@ -81,6 +81,7 @@ export function Trainer() {
 
   // First case (client only) and whenever the pool changes.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the case is picked at random, so it must happen on the client after hydration.
     setCurrent((c) => (c && pool.some((i) => i.alg.name === c.alg.name && i.setLabel === c.setLabel) ? c : pickRandom()));
     resetInput();
     // eslint-disable-next-line react-hooks/exhaustive-deps

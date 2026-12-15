@@ -25,6 +25,7 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
 
   // Hydrate from localStorage on mount.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is client-only; reading it during render would mismatch the server HTML.
     setSettings(loadSettings());
     setLoaded(true);
   }, []);

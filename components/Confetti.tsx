@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const COLORS = ["#f43f5e", "#f59e0b", "#22c55e", "#3b82f6", "#a855f7", "#eab308", "#ec4899"];
 const PIECE_COUNT = 90;
@@ -18,31 +18,32 @@ type Piece = {
  * A one-shot confetti burst. Re-fires whenever `fire` changes to a new non-zero
  * value (a nonce). Pure CSS animation — no dependencies. Cleans itself up.
  */
+function makePieces(): Piece[] {
+  return Array.from({ length: PIECE_COUNT }, () => ({
+    left: Math.random() * 100,
+    delay: Math.random() * 0.5,
+    duration: 2.2 + Math.random() * 1.2,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    size: 0.7 + Math.random() * 0.8,
+  }));
+}
+
 export function Confetti({ fire }: { fire: number }) {
-  const [active, setActive] = useState(false);
+  // null = not showing. A fresh random layout is made each time it fires.
+  const [pieces, setPieces] = useState<Piece[] | null>(null);
 
   useEffect(() => {
     if (fire === 0) return;
-    setActive(true);
-    const timeout = window.setTimeout(() => setActive(false), DURATION_MS);
-    return () => window.clearTimeout(timeout);
+    // Start on the next frame so randomness never runs during render.
+    const frame = window.requestAnimationFrame(() => setPieces(makePieces()));
+    const timeout = window.setTimeout(() => setPieces(null), DURATION_MS);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
   }, [fire]);
 
-  // New random layout each time it fires.
-  const pieces = useMemo<Piece[]>(
-    () =>
-      Array.from({ length: PIECE_COUNT }, () => ({
-        left: Math.random() * 100,
-        delay: Math.random() * 0.5,
-        duration: 2.2 + Math.random() * 1.2,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        size: 0.7 + Math.random() * 0.8,
-      })),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fire],
-  );
-
-  if (!active) return null;
+  if (!pieces) return null;
 
   return (
     <div className="fixed inset-0 z-[80] pointer-events-none overflow-hidden" aria-hidden>
