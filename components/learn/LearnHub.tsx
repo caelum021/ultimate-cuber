@@ -144,7 +144,7 @@ function AlgSetCard({ set, label, fallback }: { set: AlgSet; label?: string; fal
       <ul className="mt-4 flex flex-col divide-y divide-border">
         {set.algs.map((alg) => (
           <li key={alg.name} className="py-3 flex items-center gap-3">
-            <CaseDiagram moves={alg.moves} pzl={set.pzl} size={48} bothFaces={set.bothFaces} orientOnly={set.orientOnly} />
+            <CaseDiagram moves={alg.moves} pzl={set.pzl} size={48} bothFaces={set.bothFaces} stage={set.stage} />
             <span className="w-24 shrink-0 font-medium text-sm">{alg.name}</span>
             <div className="flex-1 min-w-0">
               <code className="font-mono text-sm text-foreground break-words">{alg.moves}</code>

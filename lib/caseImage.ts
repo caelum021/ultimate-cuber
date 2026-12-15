@@ -6,6 +6,13 @@
 const VISUALCUBE = "https://visualcube.api.cubing.net/visualcube.php";
 
 /**
+ * Which stickers a case diagram colours in (VisualCube `stage` masks):
+ * - "oll": only yellow stickers; everything else grey (orientation sets).
+ * - "wv": yellow stickers plus the last F2L pair (Winter Variation).
+ */
+export type CaseStage = "oll" | "wv";
+
+/**
  * Normalize an algorithm for VisualCube: strip grouping parentheses and collapse
  * whitespace. Returns null for entries that aren't a single algorithm (e.g. the
  * "do X then Y" dot case), which shouldn't get a diagram.
@@ -73,13 +80,13 @@ export function invertAlg(moves: string): string {
  * Plan-view diagram URL for a case, or null if the alg can't be diagrammed.
  * `bottom` flips the cube (x2) so the white/bottom face is shown instead of the
  * yellow top — used for cases that affect both layers (e.g. Ortega PBL).
- * `orientOnly` greys out every non-yellow sticker, for orientation sets (OLL etc.).
+ * `stage` greys out stickers that don't matter for the case (see CaseStage).
  */
 export function caseImageUrl(
   moves: string,
   pzl = 3,
   bottom = false,
-  orientOnly = false,
+  stage?: CaseStage,
 ): string | null {
   const cleaned = cleanAlg(moves);
   if (!cleaned) return null;
@@ -92,7 +99,6 @@ export function caseImageUrl(
     pzl: String(pzl),
     case: alg,
   });
-  // OLL-style view: yellow stickers stay yellow, every other sticker is grey.
-  if (orientOnly) params.set("stage", "oll");
+  if (stage) params.set("stage", stage);
   return `${VISUALCUBE}?${params.toString()}`;
 }

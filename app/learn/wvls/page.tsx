@@ -30,7 +30,7 @@ export default function WvlsPage() {
         </p>
       </header>
 
-      <AlgList algs={wvAllAlgs} orientOnly />
+      <AlgList algs={wvAllAlgs} stage="wv" />
 
       <SourceNote />
     </div>
