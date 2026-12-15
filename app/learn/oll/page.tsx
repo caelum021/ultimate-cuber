@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ollAllAlgs } from "@/lib/learn";
-import { AlgList } from "@/components/learn/AlgList";
+import { ollGroups } from "@/lib/learn";
+import { AlgGroups } from "@/components/learn/AlgGroups";
 
 export const metadata: Metadata = {
   title: "OLL — all 57 algorithms",
@@ -24,7 +24,7 @@ export default function OllPage() {
         </p>
       </header>
 
-      <AlgList algs={ollAllAlgs} />
+      <AlgGroups groups={ollGroups} />
 
       <p className="text-xs text-muted border-t border-border pt-6">
         <Link href="/learn/notation" className="underline hover:text-foreground">Notation</Link>: <span className="font-mono">R U F</span> = clockwise, <span className="font-mono">R&apos;</span>{" "}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cmllGroups } from "@/lib/learn";
-import { AlgList } from "@/components/learn/AlgList";
+import { AlgGroups } from "@/components/learn/AlgGroups";
 
 export const metadata: Metadata = {
   title: "CMLL — all 42 algorithms",
@@ -26,17 +26,7 @@ export default function CmllPage() {
         </p>
       </header>
 
-      {cmllGroups.map((group) => (
-        <section key={group.category} className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold tracking-tight">
-            {group.category}
-            <span className="ml-2 text-sm font-normal text-muted">
-              {group.algs.length} case{group.algs.length === 1 ? "" : "s"}
-            </span>
-          </h2>
-          <AlgList algs={group.algs} />
-        </section>
-      ))}
+      <AlgGroups groups={cmllGroups} />
 
       <p className="text-xs text-muted border-t border-border pt-6">
         <Link href="/learn/notation" className="underline hover:text-foreground">Notation</Link>: <span className="font-mono">R U F</span> = clockwise, <span className="font-mono">R&apos;</span>{" "}

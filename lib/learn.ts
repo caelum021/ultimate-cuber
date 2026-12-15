@@ -226,7 +226,34 @@ export const wvAllAlgs: Algorithm[] = [
   { name: "WV 27", moves: "U R U R' U' R U R' U' R U' R'" },
 ];
 
-export type CmllGroup = { category: string; algs: Algorithm[] };
+/** A named group of cases within a full alg set (e.g. "Dot" OLLs, "Adjacent swap" PLLs). */
+export type AlgGroup = { category: string; description?: string; algs: Algorithm[] };
+export type CmllGroup = AlgGroup;
+
+/**
+ * Split a flat alg set into groups by case name. Throws at build time if a name
+ * is missing or a case is left out, so the groups can never drift from the set.
+ */
+function groupAlgs(
+  all: Algorithm[],
+  spec: { category: string; description?: string; names: string[] }[],
+): AlgGroup[] {
+  const byName = new Map(all.map((a) => [a.name, a]));
+  const used = new Set<string>();
+  const groups = spec.map(({ category, description, names }) => ({
+    category,
+    description,
+    algs: names.map((n) => {
+      const alg = byName.get(n);
+      if (!alg) throw new Error(`groupAlgs: unknown case "${n}"`);
+      used.add(n);
+      return alg;
+    }),
+  }));
+  const missing = all.filter((a) => !used.has(a.name)).map((a) => a.name);
+  if (missing.length) throw new Error(`groupAlgs: ungrouped cases ${missing.join(", ")}`);
+  return groups;
+}
 
 /** All 42 CMLL cases, grouped by corner-orientation category. */
 export const cmllGroups: CmllGroup[] = [
@@ -399,6 +426,35 @@ export const ollAllAlgs: Algorithm[] = [
   { name: "OLL 56", moves: "(r U r') (U R U' R') (U R U' R') (r U' r')" },
   { name: "OLL 57", moves: "(R U R' U') M' (U R U' r')" },
 ];
+
+/** Full PLL, grouped by what the case swaps. */
+export const pllGroups: AlgGroup[] = groupAlgs(pllAllAlgs, [
+  { category: "Edges only", description: "Corners are already solved; only edges cycle or swap.", names: ["Ua", "Ub", "H", "Z"] },
+  { category: "Corners only", description: "Edges are already solved; only corners move.", names: ["Aa", "Ab", "E"] },
+  { category: "Adjacent corner swap", description: "Look for headlights: two neighbouring corners are swapped.", names: ["T", "Ja", "Jb", "Ra", "Rb", "F", "Ga", "Gb", "Gc", "Gd"] },
+  { category: "Diagonal corner swap", description: "No headlights on any side: two opposite corners are swapped.", names: ["Y", "V", "Na", "Nb"] },
+]);
+
+const oll = (...nums: number[]) => nums.map((n) => `OLL ${n}`);
+
+/** Full OLL, grouped by the shape the oriented stickers make on top. */
+export const ollGroups: AlgGroup[] = groupAlgs(ollAllAlgs, [
+  { category: "Cross (OCLL)", description: "Edges are oriented; only corners are left. You already know these from 2-look.", names: oll(21, 22, 23, 24, 25, 26, 27) },
+  { category: "Corners oriented", description: "All four corners are done; only edges are flipped.", names: oll(28, 57) },
+  { category: "T shapes", names: oll(33, 45) },
+  { category: "Square shapes", names: oll(5, 6) },
+  { category: "C shapes", names: oll(34, 46) },
+  { category: "W shapes", names: oll(36, 38) },
+  { category: "P shapes", names: oll(31, 32, 43, 44) },
+  { category: "I shapes", names: oll(51, 52, 55, 56) },
+  { category: "Fish shapes", names: oll(9, 10, 35, 37) },
+  { category: "Knight move shapes", names: oll(13, 14, 15, 16) },
+  { category: "Small lightning bolts", names: oll(7, 8, 11, 12) },
+  { category: "Big lightning bolts", names: oll(39, 40) },
+  { category: "Small L shapes", names: oll(47, 48, 49, 50, 53, 54) },
+  { category: "Awkward shapes", names: oll(29, 30, 41, 42) },
+  { category: "Dot cases", description: "No edges oriented. Usually the hardest to recognise and execute; learn these last.", names: oll(1, 2, 3, 4, 17, 18, 19, 20) },
+]);
 
 // ---------------------------------------------------------------------------
 // 2×2 (Pocket Cube). Beginner (layer-by-layer) + Ortega. Algorithms sourced

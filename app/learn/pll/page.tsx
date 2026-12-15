@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pllAllAlgs } from "@/lib/learn";
-import { AlgList } from "@/components/learn/AlgList";
+import { pllGroups } from "@/lib/learn";
+import { AlgGroups } from "@/components/learn/AlgGroups";
 
 export const metadata: Metadata = {
   title: "PLL — all 21 algorithms",
@@ -24,7 +24,7 @@ export default function PllPage() {
         </p>
       </header>
 
-      <AlgList algs={pllAllAlgs} />
+      <AlgGroups groups={pllGroups} />
 
       <NotationNote setUrl="https://speedcubedb.com/a/3x3/PLL" />
     </div>
