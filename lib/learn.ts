@@ -99,8 +99,8 @@ export const twoLookPLL: AlgSet[] = [
     title: "2-Look PLL · Step 1: permute corners",
     summary: "Swap the last-layer corners into place. Find a face with two matching 'headlight' corners, hold it on the left and do the T perm. If there are no headlights anywhere, do the Y perm.",
     algs: [
-      { name: "T perm", moves: "R U R' U' R' F R2 U' R' U' R U R' F'", note: "Headlights on the left." },
-      { name: "Y perm", moves: "F R U' R' U' R U R' F' R U R' U' R' F R F'", note: "No headlights: two diagonal corners swap." },
+      { name: "T perm", moves: "R U R' U' R' F R2 U' R' U' R U R' F'", note: "Swaps the 2 adjacent corners on the right. Hold the headlights on the left." },
+      { name: "Y perm", moves: "F R U' R' U' R U R' F' R U R' U' R' F R F'", note: "No headlights. Swaps 2 diagonal corners: top-left and bottom-right (looking down at the top)." },
     ],
     learnMoreUrl: "/learn/pll",
   learnMoreLabel: "View all 21 PLL algorithms",
