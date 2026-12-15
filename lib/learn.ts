@@ -23,6 +23,8 @@ export type AlgSet = {
   pzl?: number;
   /** Show both the top (yellow) and bottom (white) faces (e.g. Ortega PBL). */
   bothFaces?: boolean;
+  /** Orientation set: diagrams show only yellow stickers, everything else grey. */
+  orientOnly?: boolean;
 };
 
 export type Guide = {
@@ -60,6 +62,7 @@ export const f2lGuide: Guide = {
 export const twoLookOLL: AlgSet[] = [
   {
     id: "oll-edges",
+    orientOnly: true,
     title: "2-Look OLL · Step 1: orient edges",
     summary: "Get the yellow cross on top. Look at the yellow edge pattern (dot, L, or line) and apply the matching algorithm.",
     algs: [
@@ -72,6 +75,7 @@ export const twoLookOLL: AlgSet[] = [
   },
   {
     id: "oll-corners",
+    orientOnly: true,
     title: "2-Look OLL · Step 2: orient corners (OCLL)",
     summary: "With the cross done, orient the corners so the whole top is yellow. These 7 cases cover it.",
     algs: [
@@ -130,6 +134,7 @@ export const wvlsGuide: Guide = {
 
 export const wvlsAlgs: AlgSet = {
   id: "wvls-set",
+  orientOnly: true,
   title: "Winter Variation — starter cases",
   summary:
     "A representative subset of the 27 WV cases. The pair is connected in the U layer and all LL edges are oriented; the algorithm inserts the pair and orients the corners. (Verified from Speed Cube Database.)",
@@ -487,6 +492,7 @@ export const ortegaGuide: Guide = {
 
 export const ortegaOLL: AlgSet = {
   id: "ortega-oll",
+  orientOnly: true,
   title: "Ortega OLL — orient the top (7 cases)",
   summary:
     "Make the top face one solid color. Recognise the pattern of oriented/twisted corners and apply the matching algorithm.",

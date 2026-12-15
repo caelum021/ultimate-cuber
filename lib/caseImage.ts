@@ -35,11 +35,6 @@ function keepYellowUp(alg: string): string {
 }
 
 /**
- * Plan-view diagram URL for a case, or null if the alg can't be diagrammed.
- * `bottom` flips the cube (x2) so the white/bottom face is shown instead of the
- * yellow top — used for cases that affect both layers (e.g. Ortega PBL).
- */
-/**
  * A 3D preview of the cube after applying a scramble to a solved cube — the
  * `alg` param applies the moves forward, so this shows what your cube looks like
  * once scrambled. Returns "" for an empty scramble.
@@ -74,7 +69,18 @@ export function invertAlg(moves: string): string {
   return cleaned.split(" ").reverse().map(invertToken).join(" ");
 }
 
-export function caseImageUrl(moves: string, pzl = 3, bottom = false): string | null {
+/**
+ * Plan-view diagram URL for a case, or null if the alg can't be diagrammed.
+ * `bottom` flips the cube (x2) so the white/bottom face is shown instead of the
+ * yellow top — used for cases that affect both layers (e.g. Ortega PBL).
+ * `orientOnly` greys out every non-yellow sticker, for orientation sets (OLL etc.).
+ */
+export function caseImageUrl(
+  moves: string,
+  pzl = 3,
+  bottom = false,
+  orientOnly = false,
+): string | null {
   const cleaned = cleanAlg(moves);
   if (!cleaned) return null;
   const alg = keepYellowUp(cleaned) + (bottom ? " x2" : "");
@@ -86,5 +92,7 @@ export function caseImageUrl(moves: string, pzl = 3, bottom = false): string | n
     pzl: String(pzl),
     case: alg,
   });
+  // OLL-style view: yellow stickers stay yellow, every other sticker is grey.
+  if (orientOnly) params.set("stage", "oll");
   return `${VISUALCUBE}?${params.toString()}`;
 }

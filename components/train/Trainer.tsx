@@ -17,8 +17,8 @@ import {
   type Algorithm,
 } from "@/lib/learn";
 
-type TrainSet = { id: string; label: string; algs: Algorithm[]; pzl: number; bothFaces?: boolean };
-type Item = { alg: Algorithm; setLabel: string; pzl: number; bothFaces?: boolean };
+type TrainSet = { id: string; label: string; algs: Algorithm[]; pzl: number; bothFaces?: boolean; orientOnly?: boolean };
+type Item = { alg: Algorithm; setLabel: string; pzl: number; bothFaces?: boolean; orientOnly?: boolean };
 
 const diagrammable = (a: Algorithm) => !/\bthen\b/i.test(a.moves);
 
@@ -34,12 +34,12 @@ export function Trainer() {
   const sets: TrainSet[] = useMemo(
     () => [
       { id: "pll", label: t.train.setFullPLL, algs: pllAllAlgs, pzl: 3 },
-      { id: "oll", label: t.train.setFullOLL, algs: ollAllAlgs, pzl: 3 },
-      { id: "2oll", label: t.train.set2LookOLL, algs: [...twoLookOLL[0].algs, ...twoLookOLL[1].algs], pzl: 3 },
+      { id: "oll", label: t.train.setFullOLL, algs: ollAllAlgs, pzl: 3, orientOnly: true },
+      { id: "2oll", label: t.train.set2LookOLL, algs: [...twoLookOLL[0].algs, ...twoLookOLL[1].algs], pzl: 3, orientOnly: true },
       { id: "2pll", label: t.train.set2LookPLL, algs: [...twoLookPLL[0].algs, ...twoLookPLL[1].algs], pzl: 3 },
-      { id: "wvls", label: t.train.setWVLS, algs: wvAllAlgs, pzl: 3 },
+      { id: "wvls", label: t.train.setWVLS, algs: wvAllAlgs, pzl: 3, orientOnly: true },
       { id: "cmll", label: t.train.setCMLL, algs: cmllGroups.flatMap((g) => g.algs), pzl: 3 },
-      { id: "2x2oll", label: t.train.set2x2OLL, algs: ortegaOLL.algs, pzl: 2 },
+      { id: "2x2oll", label: t.train.set2x2OLL, algs: ortegaOLL.algs, pzl: 2, orientOnly: true },
       { id: "2x2pbl", label: t.train.set2x2PBL, algs: ortegaPBL.algs, pzl: 2, bothFaces: true },
     ],
     [t],
@@ -55,7 +55,7 @@ export function Trainer() {
   const pool: Item[] = useMemo(() => {
     const picked = sets.filter((s) => selected.includes(s.id));
     return picked.flatMap((s) =>
-      s.algs.filter(diagrammable).map((alg) => ({ alg, setLabel: s.label, pzl: s.pzl, bothFaces: s.bothFaces })),
+      s.algs.filter(diagrammable).map((alg) => ({ alg, setLabel: s.label, pzl: s.pzl, bothFaces: s.bothFaces, orientOnly: s.orientOnly })),
     );
   }, [sets, selected]);
 
@@ -145,7 +145,7 @@ export function Trainer() {
         </div>
       ) : current ? (
         <div className="rounded-2xl border border-border bg-card/40 p-6 sm:p-8 flex flex-col items-center gap-5 text-center">
-          <CaseDiagram moves={current.alg.moves} pzl={current.pzl} bothFaces={current.bothFaces} size={140} />
+          <CaseDiagram moves={current.alg.moves} pzl={current.pzl} bothFaces={current.bothFaces} orientOnly={current.orientOnly} size={140} />
 
           {/* Optional setup scramble to physically make the case on your cube */}
           <SetupScramble

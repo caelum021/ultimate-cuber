@@ -52,7 +52,7 @@ export default function TwoByTwoPage() {
       <section className="flex flex-col gap-3">
         <h2 className="text-2xl font-semibold tracking-tight">{ortegaOLL.title}</h2>
         <p className="text-sm text-muted">{ortegaOLL.summary}</p>
-        <AlgList algs={ortegaOLL.algs} pzl={2} />
+        <AlgList algs={ortegaOLL.algs} pzl={2} orientOnly />
       </section>
 
       {/* Ortega PBL */}

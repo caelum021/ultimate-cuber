@@ -2,7 +2,15 @@ import type { AlgGroup } from "@/lib/learn";
 import { AlgList } from "@/components/learn/AlgList";
 
 /** A full alg set split into labelled groups, with a jump-to index at the top. */
-export function AlgGroups({ groups, pzl = 3 }: { groups: AlgGroup[]; pzl?: number }) {
+export function AlgGroups({
+  groups,
+  pzl = 3,
+  orientOnly = false,
+}: {
+  groups: AlgGroup[];
+  pzl?: number;
+  orientOnly?: boolean;
+}) {
   const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
   return (
@@ -30,7 +38,7 @@ export function AlgGroups({ groups, pzl = 3 }: { groups: AlgGroup[]; pzl?: numbe
             </h2>
             {g.description && <p className="mt-1 text-sm text-muted">{g.description}</p>}
           </div>
-          <AlgList algs={g.algs} pzl={pzl} />
+          <AlgList algs={g.algs} pzl={pzl} orientOnly={orientOnly} />
         </section>
       ))}
     </div>
