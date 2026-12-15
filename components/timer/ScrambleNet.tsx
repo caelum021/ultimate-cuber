@@ -1,4 +1,5 @@
 import { scrambledCube, type Color, type Face } from "@/lib/cube";
+import type { Puzzle } from "@/lib/solves";
 
 // Standard Western cube colours. White is very slightly off-white so it stays
 // visible on a white page background.
@@ -14,9 +15,7 @@ const COLORS: Record<Color, string> = {
 const CELL = 16; // sticker size
 const GAP = 1.5; // gap between stickers
 const PITCH = CELL + GAP;
-const FACE = CELL * 3 + GAP * 2; // one face's width/height
 const FACE_GAP = 4;
-const STEP = FACE + FACE_GAP; // top-left to top-left of adjacent faces
 const PAD = 4;
 
 // Unfolded "cross" layout — column/row of each face:
@@ -32,17 +31,19 @@ const LAYOUT: Record<Face, { col: number; row: number }> = {
   D: { col: 1, row: 2 },
 };
 
-const WIDTH = PAD * 2 + STEP * 3 + FACE; // 4 faces wide (L F R B)
-const HEIGHT = PAD * 2 + STEP * 2 + FACE; // 3 faces tall (U, mid, D)
+// A 2x2 behaves exactly like the corners of a 3x3, so we simulate a 3x3 and
+// only draw its corner stickers.
+const CORNERS = [0, 2, 6, 8];
 
-function FaceGrid({ x, y, stickers }: { x: number; y: number; stickers: Color[] }) {
+function FaceGrid({ x, y, n, stickers }: { x: number; y: number; n: number; stickers: Color[] }) {
+  const face = CELL * n + GAP * (n - 1);
   return (
     <g>
       {/* cube-body backing so the stickers read as one piece */}
-      <rect x={x - 1.5} y={y - 1.5} width={FACE + 3} height={FACE + 3} rx={3} fill="#1b1b1b" />
+      <rect x={x - 1.5} y={y - 1.5} width={face + 3} height={face + 3} rx={3} fill="#1b1b1b" />
       {stickers.map((c, i) => {
-        const r = Math.floor(i / 3);
-        const col = i % 3;
+        const r = Math.floor(i / n);
+        const col = i % n;
         return (
           <rect
             key={i}
@@ -62,14 +63,28 @@ function FaceGrid({ x, y, stickers }: { x: number; y: number; stickers: Color[] 
 }
 
 /** Colour-accurate unfolded net of the cube after a scramble (white top, green front). */
-export function ScrambleNet({ scramble, size = 210 }: { scramble: string; size?: number }) {
+export function ScrambleNet({
+  scramble,
+  puzzle = "333",
+  size,
+}: {
+  scramble: string;
+  puzzle?: Puzzle;
+  size?: number;
+}) {
   if (!scramble.trim()) return null;
   const cube = scrambledCube(scramble);
   const faces = Object.keys(LAYOUT) as Face[];
+  const n = puzzle === "222" ? 2 : 3;
+  const face = CELL * n + GAP * (n - 1);
+  const step = face + FACE_GAP; // top-left to top-left of adjacent faces
+  const width = PAD * 2 + step * 3 + face; // 4 faces wide (L F R B)
+  const height = PAD * 2 + step * 2 + face; // 3 faces tall (U, mid, D)
+  size ??= puzzle === "222" ? 150 : 210;
 
   return (
     <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      viewBox={`0 0 ${width} ${height}`}
       width={size}
       style={{ width: size, maxWidth: "100%", height: "auto" }}
       role="img"
@@ -77,7 +92,8 @@ export function ScrambleNet({ scramble, size = 210 }: { scramble: string; size?:
     >
       {faces.map((f) => {
         const { col, row } = LAYOUT[f];
-        return <FaceGrid key={f} x={PAD + col * STEP} y={PAD + row * STEP} stickers={cube[f]} />;
+        const stickers = n === 2 ? CORNERS.map((i) => cube[f][i]) : cube[f];
+        return <FaceGrid key={f} x={PAD + col * step} y={PAD + row * step} n={n} stickers={stickers} />;
       })}
     </svg>
   );

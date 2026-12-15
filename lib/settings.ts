@@ -1,6 +1,7 @@
 // Site-wide settings, persisted to localStorage and shared via SettingsProvider.
 
 import type { Language } from "./i18n";
+import type { Puzzle } from "./solves";
 
 export type Theme = "dark" | "light";
 
@@ -8,6 +9,8 @@ export type Theme = "dark" | "light";
 export type TimingMethod = "timer" | "typing";
 
 export type Settings = {
+  /** Puzzle the timer is set to (3x3 or 2x2). */
+  puzzle: Puzzle;
   /** Timer pad vs. typing times in manually. */
   timingMethod: TimingMethod;
   /** WCA 15-second inspection before each solve. */
@@ -29,6 +32,7 @@ export type Settings = {
 };
 
 export const DEFAULT_SETTINGS: Settings = {
+  puzzle: "333",
   timingMethod: "timer",
   inspection: true,
   scrambleLength: 20,

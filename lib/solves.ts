@@ -4,6 +4,9 @@
 
 export type Penalty = "OK" | "+2" | "DNF";
 
+/** Which puzzle a solve was on. Solves saved before 2x2 existed have no field and count as 3x3. */
+export type Puzzle = "333" | "222";
+
 export type Solve = {
   id: string;
   /** Raw solve time in milliseconds (before penalty). */
@@ -12,9 +15,14 @@ export type Solve = {
   penalty: Penalty;
   /** Unix ms timestamp of when the solve was recorded. */
   createdAt: number;
+  puzzle?: Puzzle;
 };
 
 const STORAGE_KEY = "ultimatecuber.solves.v1";
+
+export function solvePuzzle(solve: Solve): Puzzle {
+  return solve.puzzle ?? "333";
+}
 
 /** Effective time in ms accounting for penalty. DNF returns Infinity. */
 export function effectiveMs(solve: Solve): number {
@@ -61,7 +69,8 @@ function isSolve(v: unknown): v is Solve {
     s.ms >= 0 &&
     typeof s.scramble === "string" &&
     (s.penalty === "OK" || s.penalty === "+2" || s.penalty === "DNF") &&
-    typeof s.createdAt === "number"
+    typeof s.createdAt === "number" &&
+    (s.puzzle === undefined || s.puzzle === "333" || s.puzzle === "222")
   );
 }
 
@@ -92,12 +101,13 @@ export function parseSolvesBackup(text: string): Solve[] | null {
       ? (data as { solves: unknown[] }).solves
       : null;
   if (!list) return null;
-  return list.filter(isSolve).map(({ id, ms, scramble, penalty, createdAt }) => ({
+  return list.filter(isSolve).map(({ id, ms, scramble, penalty, createdAt, puzzle }) => ({
     id,
     ms,
     scramble,
     penalty,
     createdAt,
+    ...(puzzle ? { puzzle } : {}),
   }));
 }
 

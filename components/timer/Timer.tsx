@@ -1,16 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   effectiveMs,
   loadSolves,
   newId,
   saveSolves,
+  solvePuzzle,
   type Penalty,
+  type Puzzle,
   type Solve,
 } from "@/lib/solves";
-import { generateScramble as makeScramble } from "@/lib/scramble";
+import { generate2x2Scramble, generateScramble as makeScramble } from "@/lib/scramble";
 import { bestMs, formatMs, parseTypedTime } from "@/lib/stats";
 import { useSettings, useT } from "@/components/SettingsProvider";
 import { Confetti } from "@/components/Confetti";
@@ -22,10 +24,22 @@ import { StatsBar } from "./StatsBar";
 import { SolveList } from "./SolveList";
 import { ProgressGraph } from "./ProgressGraph";
 
+const PUZZLES: { id: Puzzle; label: string }[] = [
+  { id: "333", label: "3x3" },
+  { id: "222", label: "2x2" },
+];
+
 export function Timer() {
-  const { settings } = useSettings();
+  const { settings, update } = useSettings();
+  const puzzle = settings.puzzle;
   const t = useT();
-  const [solves, setSolves] = useState<Solve[]>([]);
+  // Every solve on every puzzle — this is what gets saved.
+  const [allSolves, setAllSolves] = useState<Solve[]>([]);
+  // Just the current puzzle's solves — what stats, the graph and the list show.
+  const solves = useMemo(
+    () => allSolves.filter((s) => solvePuzzle(s) === puzzle),
+    [allSolves, puzzle]
+  );
   const [scramble, setScramble] = useState<string>("");
   const [hydrated, setHydrated] = useState(false);
   // Personal-best celebration: pbFire is a nonce that re-triggers confetti,
@@ -35,21 +49,23 @@ export function Timer() {
 
   // Load persisted solves on mount (client only, avoids hydration mismatch).
   useEffect(() => {
-    setSolves(loadSolves());
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is client-only; reading it during render would mismatch the server HTML.
+    setAllSolves(loadSolves());
     setHydrated(true);
   }, []);
 
   // Persist solves whenever they change (after initial hydration).
   useEffect(() => {
-    if (hydrated) saveSolves(solves);
-  }, [solves, hydrated]);
+    if (hydrated) saveSolves(allSolves);
+  }, [allSolves, hydrated]);
 
   const generateScramble = useCallback(() => {
-    setScramble(makeScramble(settings.scrambleLength));
-  }, [settings.scrambleLength]);
+    setScramble(puzzle === "222" ? generate2x2Scramble() : makeScramble(settings.scrambleLength));
+  }, [puzzle, settings.scrambleLength]);
 
   // First scramble on mount (client only — random must not run during SSR).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- scrambles are random, so they must be made on the client after hydration.
     generateScramble();
   }, [generateScramble]);
 
@@ -61,6 +77,7 @@ export function Timer() {
         scramble,
         penalty: inspectionPenalty,
         createdAt: Date.now(),
+        puzzle,
       };
       // Celebrate a new personal best — only if there's an earlier time to beat.
       const prevBest = bestMs(solves);
@@ -75,10 +92,10 @@ export function Timer() {
         if (isPB) playPB();
         else playStop();
       }
-      setSolves((prev) => [solve, ...prev]);
+      setAllSolves((prev) => [solve, ...prev]);
       generateScramble();
     },
-    [scramble, solves, generateScramble, settings.sound]
+    [scramble, solves, puzzle, generateScramble, settings.sound]
   );
 
   // Auto-dismiss the PB banner shortly after it appears.
@@ -99,18 +116,19 @@ export function Timer() {
     });
 
   const setPenalty = useCallback((id: string, penalty: Penalty) => {
-    setSolves((prev) => prev.map((s) => (s.id === id ? { ...s, penalty } : s)));
+    setAllSolves((prev) => prev.map((s) => (s.id === id ? { ...s, penalty } : s)));
   }, []);
 
   const deleteSolve = useCallback((id: string) => {
-    setSolves((prev) => prev.filter((s) => s.id !== id));
+    setAllSolves((prev) => prev.filter((s) => s.id !== id));
   }, []);
 
   const clearSession = useCallback(() => {
+    // Only clears the puzzle you're looking at.
     if (window.confirm(t.timer.clearConfirm)) {
-      setSolves([]);
+      setAllSolves((prev) => prev.filter((s) => solvePuzzle(s) !== puzzle));
     }
-  }, [t]);
+  }, [t, puzzle]);
 
   return (
     <div className="mx-auto max-w-3xl w-full px-4 py-6 flex flex-col gap-6">
@@ -123,6 +141,27 @@ export function Timer() {
         </div>
       )}
 
+      {/* Puzzle picker */}
+      <div className="flex justify-center">
+        <div className="inline-flex rounded-full border border-border bg-card/40 p-0.5 text-sm" role="tablist">
+          {PUZZLES.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              role="tab"
+              aria-selected={puzzle === p.id}
+              onClick={() => update({ puzzle: p.id })}
+              disabled={phase === "running" || phase === "inspecting"}
+              className={`px-4 py-1 rounded-full font-semibold transition ${
+                puzzle === p.id ? "bg-accent text-accent-fg" : "text-muted hover:text-foreground"
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* Scramble */}
       <div className="text-center">
         <p className="text-xs uppercase tracking-wide text-muted mb-1">{t.timer.scramble}</p>
@@ -131,7 +170,7 @@ export function Timer() {
         </p>
         {scramble && (
           <div className="mt-3 flex justify-center">
-            <ScrambleNet scramble={scramble} />
+            <ScrambleNet scramble={scramble} puzzle={puzzle} />
           </div>
         )}
       </div>
