@@ -184,11 +184,12 @@ export const rouxCMLL: AlgSet = {
 export const fullPLLFavorites: AlgSet = {
   id: "pll-1look-starters",
   title: "Handy full PLLs to learn next",
-  summary: "Once 2-look is comfortable, these three cover the most common one-look PLL cases and are quick wins toward faster solves.",
+  summary: "Once 2-look is comfortable, these four make a good first batch of one-look PLLs: the two R perms, the Ja perm, and the F perm as a wildcard.",
   algs: [
-    { name: "T perm", moves: "R U R' U' R' F R2 U' R' U' R U R' F'" },
-    { name: "Y perm", moves: "F R U' R' U' R U R' F' R U R' U' R' F R F'" },
+    { name: "Ra perm", moves: "y R U' R' U' R U R D R' U' R D' R' U2 R'" },
+    { name: "Rb perm", moves: "R' U2 R U2 R' F R U R' U' R' F' R2" },
     { name: "Ja perm", moves: "x R2 F R F' R U2 r' U r U2", note: "Adjacent corner + edge swap." },
+    { name: "F perm", moves: "y R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R" },
   ],
   learnMoreUrl: "/learn/pll",
   learnMoreLabel: "View all 21 PLL algorithms",
@@ -577,7 +578,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-1look-starters": {
       title: "다음에 배우면 좋은 풀 PLL",
-      summary: "2-룩이 익숙해지면 이 세 개가 가장 흔한 원-룩 PLL 케이스를 커버하고 빠르게 익힐 수 있어요.",
+      summary: "2-룩이 익숙해지면 처음 배우기 좋은 원-룩 PLL 네 개예요: R perm 두 개, Ja perm, 그리고 보너스로 F perm.",
     },
     wvls: {
       title: "WVLS (윈터 배리에이션) — 마지막 짝을 넣으며 코너 방향 맞추기",
@@ -672,7 +673,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-1look-starters": {
       title: "接下来值得学的完整 PLL",
-      summary: "两步熟练后，这三个覆盖最常见的一步 PLL 情况，是提速的快速收益。",
+      summary: "两步熟练后，这四个很适合作为第一批一步 PLL：两个 R perm、Ja perm，再加一个 F perm。",
     },
     wvls: {
       title: "WVLS（Winter Variation）—— 插入最后一对时同时调整角块朝向",
@@ -767,7 +768,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-1look-starters": {
       title: "次に覚えると便利なフルPLL",
-      summary: "2ルックに慣れたら、この3つが最も多い1ルックPLLケースをカバーし、すぐタイム短縮につながります。",
+      summary: "2ルックに慣れたら、最初に覚える1ルックPLLにぴったりの4つです：2つの R perm、Ja perm、そしておまけの F perm。",
     },
     wvls: {
       title: "WVLS（ウィンターバリエーション）— 最後のペア挿入と同時にコーナーの向きを揃える",
@@ -863,7 +864,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-1look-starters": {
       title: "PLL lengkap yang bagus dipelajari berikutnya",
-      summary: "Setelah 2-look terasa nyaman, tiga ini mencakup kasus one-look PLL yang paling sering muncul dan cepat dikuasai.",
+      summary: "Setelah 2-look terasa nyaman, empat ini cocok jadi one-look PLL pertama: dua R perm, Ja perm, dan F perm sebagai bonus.",
     },
     wvls: {
       title: "WVLS (Winter Variation) — orientasikan corner sambil memasukkan pasangan terakhir",
@@ -959,7 +960,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-1look-starters": {
       title: "PLLs completos que valem a pena aprender em seguida",
-      summary: "Quando o 2 looks estiver confortável, estes três cobrem os casos de PLL em 1 look mais comuns e são vitórias rápidas.",
+      summary: "Quando o 2 looks estiver confortável, estes quatro são ótimos primeiros PLLs em 1 look: os dois R perms, o Ja perm e o F perm de bônus.",
     },
     wvls: {
       title: "WVLS (Winter Variation) — oriente os cantos ao inserir o último par",
