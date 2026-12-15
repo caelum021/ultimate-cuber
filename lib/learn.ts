@@ -97,11 +97,10 @@ export const twoLookPLL: AlgSet[] = [
   {
     id: "pll-corners",
     title: "2-Look PLL · Step 1: permute corners",
-    summary: "Cycle the last-layer corners into place. Find a face with two matching 'headlight' corners; if none, do the algorithm from any angle first.",
+    summary: "Swap the last-layer corners into place. Find a face with two matching 'headlight' corners, hold it on the left and do the T perm. If there are no headlights anywhere, do the Y perm.",
     algs: [
-      { name: "Aa perm", moves: "x L2 D2 L' U' L D2 L' U L'" },
-      { name: "Ab perm", moves: "x L U' L D2 L' U L D2 L2" },
-      { name: "E perm (diagonal)", moves: "x' L' U L D' L' U' L D L' U' L D' L' U L D" },
+      { name: "T perm", moves: "R U R' U' R' F R2 U' R' U' R U R' F'", note: "Headlights on the left." },
+      { name: "Y perm", moves: "F R U' R' U' R U R' F' R U R' U' R' F R F'", note: "No headlights: two diagonal corners swap." },
     ],
     learnMoreUrl: "/learn/pll",
   learnMoreLabel: "View all 21 PLL algorithms",
@@ -570,7 +569,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     "pll-corners": {
       title: "2-룩 PLL · 1단계: 코너 위치 맞추기",
       summary:
-        "마지막 층 코너를 제자리로 순환시켜요. 같은 '헤드라이트' 코너 두 개가 있는 면을 찾으세요. 없으면 아무 각도에서 알고리즘을 먼저 한 번 하세요.",
+        "마지막 층 코너를 제자리로 바꿔요. 같은 '헤드라이트' 코너 두 개가 있는 면을 찾아 왼쪽에 두고 T perm을 하세요. 헤드라이트가 하나도 없으면 Y perm을 하세요.",
     },
     "pll-edges": {
       title: "2-룩 PLL · 2단계: 엣지 위치 맞추기",
@@ -665,7 +664,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-corners": {
       title: "两步 PLL · 第 1 步：排列角块",
-      summary: "把顶层角块循环到正确位置。找到有两个相同「车灯」角块的一面；如果没有，先从任意角度做一次公式。",
+      summary: "把顶层角块换到正确位置。找到有两个相同「车灯」角块的一面，把它放在左边，做 T perm。如果任何一面都没有车灯，就做 Y perm。",
     },
     "pll-edges": {
       title: "两步 PLL · 第 2 步：排列棱块",
@@ -760,7 +759,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     },
     "pll-corners": {
       title: "2ルックPLL · ステップ1：コーナーを並べ替える",
-      summary: "最終層のコーナーを正しい位置へ入れ替えます。同じ「ヘッドライト」のコーナーが2つある面を探しましょう。無ければ任意の角度で一度手順を行います。",
+      summary: "最終層のコーナーを正しい位置へ入れ替えます。同じ「ヘッドライト」のコーナーが2つある面を左に向けて T perm を行います。ヘッドライトがどこにも無ければ Y perm を行います。",
     },
     "pll-edges": {
       title: "2ルックPLL · ステップ2：エッジを並べ替える",
@@ -856,7 +855,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     "pll-corners": {
       title: "2-Look PLL · Langkah 1: permutasi corner",
       summary:
-        "Putar corner layer terakhir ke posisinya. Cari sisi dengan dua corner 'lampu depan' yang sama. Kalau tidak ada, lakukan algoritmanya sekali dari sudut mana saja dulu.",
+        "Tukar corner layer terakhir ke posisinya. Cari sisi dengan dua corner 'lampu depan' yang sama, taruh di kiri, lalu lakukan T perm. Kalau tidak ada lampu depan sama sekali, lakukan Y perm.",
     },
     "pll-edges": {
       title: "2-Look PLL · Langkah 2: permutasi edge",
@@ -952,7 +951,7 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
     "pll-corners": {
       title: "PLL em 2 looks · Etapa 1: permutar os cantos",
       summary:
-        "Gire os cantos da última camada para o lugar. Procure uma face com dois cantos iguais formando 'faróis'. Se não houver, faça o algoritmo uma vez de qualquer ângulo primeiro.",
+        "Troque os cantos da última camada para o lugar. Procure uma face com dois cantos iguais formando 'faróis', deixe-a à esquerda e faça o T perm. Se não houver faróis em nenhuma face, faça o Y perm.",
     },
     "pll-edges": {
       title: "PLL em 2 looks · Etapa 2: permutar as arestas",
