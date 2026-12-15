@@ -100,7 +100,7 @@ export const twoLookPLL: AlgSet[] = [
     summary: "Cycle the last-layer corners into place. Find a face with two matching 'headlight' corners; if none, do the algorithm from any angle first.",
     algs: [
       { name: "Aa perm", moves: "x L2 D2 L' U' L D2 L' U L'" },
-      { name: "Ab perm", moves: "x L2 D2 L U L' D2 L U' L" },
+      { name: "Ab perm", moves: "x L U' L D2 L' U L D2 L2" },
       { name: "E perm (diagonal)", moves: "x' L' U L D' L' U' L D L' U' L D' L' U L D" },
     ],
     learnMoreUrl: "/learn/pll",
