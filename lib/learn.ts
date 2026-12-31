@@ -52,9 +52,9 @@ export const cfopOverview: Guide = {
 
 export const f2lGuide: Guide = {
   id: "f2l",
-  title: "F2L: pairing intuitively",
+  title: "F2L: First Two Layers",
   body: [
-    "Instead of memorizing 41 cases, learn F2L intuitively: find a corner/edge pair, join them in the top layer, then insert into the correct slot.",
+    "Pair each corner with its edge and insert them together. When the corner and edge are in the same layer, use the algorithms on the F2L page. When they aren't in the same layer, pair them up intuitively: bring them together in the top layer, then insert into the correct slot.",
     "Golden rule: if the corner is in the top layer, position it above its target slot, then set up the edge so the pair connects, and insert with a simple U R U' R' (or mirrored) style move.",
     "Look ahead — while finishing one pair, let your eyes track the next one. Slow down turning, speed up recognition. This is the single biggest habit change for breaking sub-20.",
   ],
@@ -659,9 +659,9 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
       ],
     },
     f2l: {
-      title: "F2L: 직관적으로 짝짓기",
+      title: "F2L: 첫 두 층",
       body: [
-        "41개 케이스를 외우는 대신 F2L을 직관적으로 배워보세요: 코너와 엣지 짝을 찾아 윗층에서 합친 뒤, 올바른 슬롯에 넣어요.",
+        "코너와 엣지를 짝지어 함께 넣어요. 코너와 엣지가 같은 층에 있으면 F2L 페이지의 알고리즘을 쓰세요. 같은 층에 있지 않으면 직관적으로 짝지으세요: 윗층에서 둘을 합친 뒤 올바른 슬롯에 넣어요.",
         "핵심 규칙: 코너가 윗층에 있으면 목표 슬롯 위에 두고, 엣지를 맞춰 짝을 연결한 뒤 간단한 U R U' R' 식으로 넣어요.",
         "미리 보기 — 한 짝을 끝내는 동안 눈으로 다음 짝을 찾으세요. 회전은 천천히, 인식은 빠르게. Sub 20을 깨는 가장 큰 습관 변화예요.",
       ],
@@ -755,9 +755,9 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
       ],
     },
     f2l: {
-      title: "F2L：凭直觉配对",
+      title: "F2L：前两层",
       body: [
-        "与其背 41 个情况，不如凭直觉学 F2L：找到一对角块和棱块，在顶层把它们连起来，再插入正确的槽位。",
+        "把每个角块和对应的棱块配对并一起插入。角块和棱块在同一层时，使用 F2L 页面上的公式；不在同一层时，凭直觉配对：先在顶层把它们连起来，再插入正确的槽位。",
         "黄金法则：如果角块在顶层，先把它放到目标槽位上方，再调整棱块使它们连接，然后用简单的 U R U' R' 之类插入。",
         "预判 —— 完成一对时用眼睛追踪下一对。转慢一点，识别快一点。这是突破 sub-20 最关键的习惯改变。",
       ],
@@ -850,9 +850,9 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
       ],
     },
     f2l: {
-      title: "F2L：直感的にペアを作る",
+      title: "F2L：最初の2層",
       body: [
-        "41ケースを暗記する代わりに、F2Lを直感的に学びましょう：コーナーとエッジのペアを見つけ、上層でつなげてから正しいスロットへ挿入します。",
+        "各コーナーを対応するエッジとペアにして一緒に挿入します。コーナーとエッジが同じ層にあるときは F2L ページの手順を使い、同じ層にないときは直感的にペアを作りましょう：上層でつなげてから正しいスロットへ挿入します。",
         "黄金ルール：コーナーが上層にあるなら目標スロットの上に置き、エッジを合わせてペアをつなげ、シンプルな U R U' R' 系で挿入します。",
         "先読み — 1組を終える間に、目で次の組を追いましょう。回転はゆっくり、認識は速く。サブ20突破の最大の習慣変化です。",
       ],
@@ -945,9 +945,9 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
       ],
     },
     f2l: {
-      title: "F2L: memasangkan secara intuitif",
+      title: "F2L: dua layer pertama",
       body: [
-        "Daripada menghafal 41 kasus, pelajari F2L secara intuitif: cari pasangan corner/edge, satukan di layer atas, lalu masukkan ke slot yang benar.",
+        "Pasangkan setiap corner dengan edge-nya lalu masukkan bersama. Jika corner dan edge ada di layer yang sama, pakai algoritma di halaman F2L. Jika tidak di layer yang sama, pasangkan secara intuitif: satukan keduanya di layer atas, lalu masukkan ke slot yang benar.",
         "Aturan emas: jika corner ada di layer atas, posisikan di atas slot tujuannya, atur edge supaya pasangannya tersambung, lalu masukkan dengan gerakan sederhana seperti U R U' R' (atau cerminannya).",
         "Look ahead — saat menyelesaikan satu pasangan, biarkan matamu mencari pasangan berikutnya. Putar lebih pelan, kenali lebih cepat. Ini perubahan kebiasaan terbesar untuk menembus sub-20.",
       ],
@@ -1041,9 +1041,9 @@ const learnProse: Partial<Record<Language, ProseMap>> = {
       ],
     },
     f2l: {
-      title: "F2L: montando pares de forma intuitiva",
+      title: "F2L: as duas primeiras camadas",
       body: [
-        "Em vez de decorar 41 casos, aprenda o F2L de forma intuitiva: encontre um par canto/aresta, junte os dois na camada de cima e depois insira no slot certo.",
+        "Junte cada canto com a sua aresta e insira os dois juntos. Quando o canto e a aresta estão na mesma camada, use os algoritmos da página de F2L. Quando não estão na mesma camada, monte o par de forma intuitiva: junte os dois na camada de cima e depois insira no slot certo.",
         "Regra de ouro: se o canto está na camada de cima, posicione-o acima do slot de destino, ajeite a aresta para o par se conectar e insira com um movimento simples tipo U R U' R' (ou espelhado).",
         "Look ahead — enquanto termina um par, deixe os olhos procurarem o próximo. Gire mais devagar, reconheça mais rápido. É a maior mudança de hábito para quebrar o sub-20.",
       ],
