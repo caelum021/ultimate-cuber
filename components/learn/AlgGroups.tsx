@@ -7,12 +7,16 @@ export function AlgGroups({
   groups,
   pzl = 3,
   stage,
+  idPrefix = "",
 }: {
   groups: AlgGroup[];
   pzl?: number;
   stage?: CaseStage;
+  /** Prefix for section ids, so two AlgGroups on one page can share category names. */
+  idPrefix?: string;
 }) {
-  const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const slug = (s: string) =>
+    idPrefix + s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
   return (
     <div className="flex flex-col gap-8">

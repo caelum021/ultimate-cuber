@@ -9,8 +9,10 @@ const VISUALCUBE = "https://visualcube.api.cubing.net/visualcube.php";
  * Which stickers a case diagram colours in (VisualCube `stage` masks):
  * - "oll": only yellow stickers; everything else grey (orientation sets).
  * - "wv": yellow stickers plus the last F2L pair (Winter Variation).
+ * - "f2l": the first two layers only, drawn in 3D (not plan view) so the
+ *   front-right slot and its corner/edge pair are visible.
  */
-export type CaseStage = "oll" | "wv";
+export type CaseStage = "oll" | "wv" | "f2l";
 
 /**
  * Normalize an algorithm for VisualCube: strip grouping parentheses and collapse
@@ -95,10 +97,10 @@ export function caseImageUrl(
     fmt: "svg",
     size: "140",
     bg: "t", // transparent — sits nicely on light/dark cards
-    view: "plan",
     pzl: String(pzl),
     case: alg,
   });
+  if (stage !== "f2l") params.set("view", "plan");
   if (stage) params.set("stage", stage);
   return `${VISUALCUBE}?${params.toString()}`;
 }

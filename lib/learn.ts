@@ -58,6 +58,8 @@ export const f2lGuide: Guide = {
     "Golden rule: if the corner is in the top layer, position it above its target slot, then set up the edge so the pair connects, and insert with a simple U R U' R' (or mirrored) style move.",
     "Look ahead — while finishing one pair, let your eyes track the next one. Slow down turning, speed up recognition. This is the single biggest habit change for breaking sub-20.",
   ],
+  learnMoreUrl: "/learn/f2l",
+  learnMoreLabel: "View all 41 F2L algorithms",
 };
 
 export const twoLookOLL: AlgSet[] = [
@@ -461,6 +463,111 @@ export const ollGroups: AlgGroup[] = groupAlgs(ollAllAlgs, [
   { category: "Awkward shapes", names: oll(29, 30, 41, 42) },
   { category: "Dot cases", description: "No edges oriented. Usually the hardest to recognise and execute; learn these last.", names: oll(1, 2, 3, 4, 17, 18, 19, 20) },
 ]);
+
+// ---------------------------------------------------------------------------
+// F2L (First Two Layers). All 41 cases for the front-right slot, plus a short
+// beginner set. Algorithms from CubingApp (cubingapp.com/algorithms/F2L),
+// rewritten without cube rotations; each one is checked to solve its case.
+// ---------------------------------------------------------------------------
+
+/** All 41 F2L cases, solved into the front-right slot. */
+export const f2lAllAlgs: Algorithm[] = [
+  { name: "F2L 1", moves: "U R U' R'" },
+  { name: "F2L 2", moves: "F R' F' R" },
+  { name: "F2L 3", moves: "F' U' F" },
+  { name: "F2L 4", moves: "R U R'" },
+  { name: "F2L 5", moves: "U' R U R' U2 R U' R'" },
+  { name: "F2L 6", moves: "U' r U' R' U R U r'" },
+  { name: "F2L 7", moves: "U' R U2 R' U' R U2 R'" },
+  { name: "F2L 8", moves: "F' U2 F U F' U2 F" },
+  { name: "F2L 9", moves: "U' R U' R' U F' U' F" },
+  { name: "F2L 10", moves: "U' R U R' U R U R'" },
+  { name: "F2L 11", moves: "U' R U2 R' U F' U' F" },
+  { name: "F2L 12", moves: "R U' R' U R U' R' U2 R U' R'" },
+  { name: "F2L 13", moves: "U F' U F U' F' U' F" },
+  { name: "F2L 14", moves: "U' R U' R' U R U R'" },
+  { name: "F2L 15", moves: "R U R' U2 R U' R' U R U' R'" },
+  { name: "F2L 16", moves: "R U' R' U2 F' U' F" },
+  { name: "F2L 17", moves: "R U2 R' U' R U R'" },
+  { name: "F2L 18", moves: "F' U2 F U F' U' F" },
+  { name: "F2L 19", moves: "U R U2 R' U R U' R'" },
+  { name: "F2L 20", moves: "U' R U' R2 F R F' R U' R'" },
+  { name: "F2L 21", moves: "U R U R' U R U' R'" },
+  { name: "F2L 22", moves: "r U' r' U2 r U r'" },
+  { name: "F2L 23", moves: "U R U' R' U' R U' R' U R U' R'" },
+  { name: "F2L 24", moves: "U' R U R2 F R F' R U' R'" },
+  { name: "F2L 25", moves: "U' R' F R F' R U R'" },
+  { name: "F2L 26", moves: "U R U' R' F R' F' R" },
+  { name: "F2L 27", moves: "R U' R' U R U' R'" },
+  { name: "F2L 28", moves: "R U R' U' F R' F' R" },
+  { name: "F2L 29", moves: "R' F R F' U R U' R'" },
+  { name: "F2L 30", moves: "R U R' U' R U R'" },
+  { name: "F2L 31", moves: "U' R' F R F' R U' R'" },
+  { name: "F2L 32", moves: "U R U' R' U R U' R' U R U' R'" },
+  { name: "F2L 33", moves: "U' R U' R' U2 R U' R'" },
+  { name: "F2L 34", moves: "U R U R' U2 R U R'" },
+  { name: "F2L 35", moves: "U' R U R' U F' U' F" },
+  { name: "F2L 36", moves: "U F' U' F U' R U R'" },
+  { name: "F2L 37", moves: "R2 U2 F R2 F' U2 R' U R'" },
+  { name: "F2L 38", moves: "R U' R' U' R U R' U2 R U' R'" },
+  { name: "F2L 39", moves: "R U' R' U R U2 R' U R U' R'" },
+  { name: "F2L 40", moves: "r U' r' U2 r U r' R U R'" },
+  { name: "F2L 41", moves: "R U' R' r U' r' U2 r U r'" },
+];
+
+const f2l = (...nums: number[]) => nums.map((n) => `F2L ${n}`);
+
+/** Full F2L, grouped by where the corner and edge are. */
+export const f2lGroups: AlgGroup[] = groupAlgs(f2lAllAlgs, [
+  { category: "Basic inserts", description: "The simplest cases. Most other cases finish with one of these.", names: f2l(1, 2, 3, 4) },
+  { category: "White on the side, pieces split", description: "Corner on top with white facing sideways; the edge is somewhere else in the top layer.", names: f2l(5, 6, 7, 8, 9, 10) },
+  { category: "White on the side, pieces touching", description: "Corner on top with white facing sideways; the edge sits right next to it, paired or not.", names: f2l(11, 12, 13, 14, 15, 16) },
+  { category: "White facing up", description: "Corner on top with the white sticker facing up.", names: f2l(17, 18, 19, 20, 21, 22, 23, 24) },
+  { category: "Corner in the slot", description: "The corner is already down in the slot; the edge is on top.", names: f2l(25, 26, 27, 28, 29, 30) },
+  { category: "Edge in the slot", description: "The edge is already in the slot; the corner is on top.", names: f2l(31, 32, 33, 34, 35, 36) },
+  { category: "Both in the slot", description: "Both pieces are in the slot but wrong. Learn these last; they come up least.", names: f2l(37, 38, 39, 40, 41) },
+]);
+
+const byName = (name: string) => {
+  const alg = f2lAllAlgs.find((a) => a.name === name);
+  if (!alg) throw new Error(`unknown F2L case "${name}"`);
+  return alg;
+};
+
+/**
+ * The first F2L cases to learn, with easy (mostly R and U) algorithms and a note
+ * on the idea behind each one, so beginners can see the pattern, not just memorize.
+ */
+export const f2lBeginnerGroups: AlgGroup[] = [
+  {
+    category: "Basic inserts",
+    description: "Learn these first. Most other cases finish with one of them.",
+    algs: [
+      { ...byName("F2L 1"), note: "U sets up, R lifts the empty slot, U' joins the pair above it, R' puts it back." },
+      { name: "F2L 2", moves: "U' F' U F", note: "The mirror of F2L 1, done on the front face." },
+      { ...byName("F2L 3"), note: "F' lifts the empty slot, U' joins the pair above it, F puts it back." },
+      { ...byName("F2L 4"), note: "R lifts the empty slot, U joins the pair above it, R' puts it back." },
+    ],
+  },
+  {
+    category: "White facing up",
+    description: "Turn the corner so white faces sideways, then finish with a basic insert.",
+    algs: [
+      { ...byName("F2L 17"), note: "R U2 R' turns white to the side, then U' R U R' finishes like F2L 4." },
+      { ...byName("F2L 18"), note: "The mirror: F' U2 F turns white to the side, then U F' U' F finishes like F2L 3." },
+    ],
+  },
+  {
+    category: "Pieces stuck in the slot",
+    description: "Take the stuck piece out with its pair, then insert.",
+    algs: [
+      { ...byName("F2L 27"), note: "R U' R' takes the corner out, leaving F2L 1; finish with U R U' R'." },
+      { ...byName("F2L 30"), note: "R U R' takes the corner out; finish with U' R U R'." },
+      { ...byName("F2L 33"), note: "U' R U' R' takes the edge out; finish with U2 R U' R'." },
+      { ...byName("F2L 34"), note: "U R U R' takes the edge out; finish with U2 R U R'." },
+    ],
+  },
+];
 
 // ---------------------------------------------------------------------------
 // 2×2 (Pocket Cube). Beginner (layer-by-layer) + Ortega. Algorithms sourced

@@ -30,6 +30,7 @@ export function LearnHub() {
 
   // Map the English "Learn more" labels to translated ones.
   const labelMap: Record<string, string> = {
+    "View all 41 F2L algorithms": t.learn.viewAllF2L,
     "View all 57 OLL algorithms": t.learn.viewAllOLL,
     "View all 21 PLL algorithms": t.learn.viewAllPLL,
     "View all 27 WV algorithms": t.learn.viewAllWVLS,
