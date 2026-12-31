@@ -21,7 +21,8 @@ export default function F2lPage() {
           F2L (First Two Layers) pairs each white corner with its matching edge and inserts them
           together. Every algorithm here solves the front-right slot; for other slots, turn the
           cube or mirror the moves. Start with the beginner cases, then learn the rest a group at
-          a time. Intuition matters more than memorizing, so try to see why each one works.
+          a time. If the corner and edge aren&apos;t in the same layer, pair them up intuitively instead of
+          reaching for an algorithm.
         </p>
         <nav className="mt-4 flex gap-4 text-sm">
           <a href="#beginner" className="underline text-muted hover:text-foreground">Beginner F2L</a>
